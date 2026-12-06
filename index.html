@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRENING APARATU MOWY // 10 MIN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            studio: {
+              bg: '#0B0C0E',
+              panel: '#14161A',
+              panelHover: '#1A1D23',
+              border: '#262A32',
+              text: '#F2F4F8',
+              muted: '#8A93A2',
+              accent: '#FF5A1F',
+              accentDim: 'rgba(255, 90, 31, 0.14)',
+              green: '#10D97B',
+              greenDim: 'rgba(16, 217, 123, 0.12)',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0B0C0E;
+      color: #F2F4F8;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Custom thin technical scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0C0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262A32;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3A404C;
+    }
+
+    /* Hardware LED glow */
+    .led-active {
+      background-color: #FF5A1F;
+      box-shadow: 0 0 10px rgba(255, 90, 31, 0.8);
+    }
+    .led-accent-1 {
+      background-color: #10D97B;
+      box-shadow: 0 0 12px rgba(16, 217, 123, 0.85);
+    }
+
+    /* SVG Exercise Animations */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes waveFlow {
+      0% { transform: translateX(0); opacity: 0.25; }
+      50% { opacity: 1; }
+      100% { transform: translateX(18px); opacity: 0.25; }
+    }
+    @keyframes cheekLeft {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      35% { transform: scale(1.16); opacity: 1; }
+      70% { transform: scale(0.95); opacity: 0.35; }
+    }
+    @keyframes cheekRight {
+      0%, 100% { transform: scale(0.95); opacity: 0.35; }
+      35% { transform: scale(0.95); opacity: 0.35; }
+      70% { transform: scale(1.16); opacity: 1; }
+    }
+    @keyframes fishSmile {
+      0%, 100% { transform: scaleX(0.72); }
+      50% { transform: scaleX(1.22); }
+    }
+    @keyframes liftUp {
+      0%, 100% { transform: translateY(6px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(0.85); opacity: 0.35; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    @keyframes pinchTop {
+      0%, 100% { transform: translateY(-5px); }
+      50% { transform: translateY(3px); }
+    }
+    @keyframes pinchBottom {
+      0%, 100% { transform: translateY(5px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(14px) scale(0.7); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(-22px) scale(1.15); opacity: 0; }
+    }
+    @keyframes sirenSlide {
+      0% { stroke-dashoffset: 180; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .anim-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 4.5s linear infinite; }
+    .anim-spin-rev { transform-box: fill-box; transform-origin: center; animation: spinReverse 4.5s linear infinite; }
+    .anim-wave { animation: waveFlow 1.2s ease-in-out infinite; }
+    .anim-wave-2 { animation: waveFlow 1.2s ease-in-out 0.3s infinite; }
+    .anim-wave-3 { animation: waveFlow 1.2s ease-in-out 0.6s infinite; }
+    .anim-cheek-l { transform-box: fill-box; transform-origin: center; animation: cheekLeft 2.8s ease-in-out infinite; }
+    .anim-cheek-r { transform-box: fill-box; transform-origin: center; animation: cheekRight 2.8s ease-in-out infinite; }
+    .anim-fish-smile { transform-box: fill-box; transform-origin: center; animation: fishSmile 3.2s ease-in-out infinite; }
+    .anim-lift { animation: liftUp 2.4s ease-in-out infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseSoft 1.8s ease-in-out infinite; }
+    .anim-pinch-top { animation: pinchTop 2.2s ease-in-out infinite; }
+    .anim-pinch-bottom { animation: pinchBottom 2.2s ease-in-out infinite; }
+    .anim-bubble-1 { animation: bubbleRise 1.6s ease-out infinite; }
+    .anim-bubble-2 { animation: bubbleRise 1.6s ease-out 0.5s infinite; }
+    .anim-bubble-3 { animation: bubbleRise 1.6s ease-out 1.0s infinite; }
+    .anim-siren { stroke-dasharray: 180; animation: sirenSlide 3.2s linear infinite; }
+
+    /* Target cluster highlight in Block 3 */
+    .cluster-hi {
+      color: #FF5A1F;
+      background-color: rgba(255, 90, 31, 0.14);
+      border-bottom: 1px solid rgba(255, 90, 31, 0.55);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Mirrored camera preview */
+    .mirror-video {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-studio-accent selection:text-white">
+
+  <!-- TOP HARDWARE HEADER -->
+  <header class="border-b border-studio-border bg-studio-panel/95 sticky top-0 z-30 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-2.5 h-2.5 rounded-full bg-studio-accent shadow-[0_0_8px_#FF5A1F] shrink-0"></div>
+        <h1 class="font-mono text-xs sm:text-sm font-bold tracking-wider text-studio-text truncate">
+          TRENING APARATU MOWY <span class="text-studio-accent">//</span> 10 MIN
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-studio-bg border border-studio-border font-mono text-xs">
+          <span class="text-studio-muted hidden sm:inline">SERIA:</span>
+          <span id="headerStreak" class="text-studio-green font-bold">0 DNI</span>
+        </div>
+        <!-- Overall Progress Pill -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-studio-bg border border-studio-border font-mono text-xs">
+          <span id="headerProgress" class="text-studio-text font-semibold">0/11</span>
+          <span class="text-studio-muted hidden sm:inline">UKOŃCZONO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Switcher -->
+    <div class="lg:hidden grid grid-cols-2 border-t border-studio-border bg-studio-bg">
+      <button id="tabPlayer" onclick="switchMobileTab('player')" class="py-2.5 font-mono text-xs font-semibold tracking-wider border-b-2 border-studio-accent text-studio-text transition-colors">
+        ODTWARZACZ
+      </button>
+      <button id="tabChecklist" onclick="switchMobileTab('checklist')" class="py-2.5 font-mono text-xs font-semibold tracking-wider border-b-2 border-transparent text-studio-muted transition-colors">
+        CHECKLISTA (<span id="mobileTabCount">0/11</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- COMPLETION BANNER (Hidden until 11/11 completed) -->
+  <div id="completionBanner" class="hidden border-b border-studio-green/40 bg-studio-greenDim">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-studio-green text-studio-bg flex items-center justify-center font-bold text-sm shrink-0">✓</div>
+        <div>
+          <p class="font-mono text-xs sm:text-sm font-bold text-studio-green tracking-wide">SESJA 10 MIN UKOŃCZONA (11/11)</p>
+          <p class="text-xs text-studio-text/80">Aparat mowy rozgrzany i odblokowany. Możesz wchodzić na bit lub do śpiewu.</p>
+        </div>
+      </div>
+      <button onclick="dismissBanner()" class="font-mono text-xs px-3 py-1.5 rounded border border-studio-green/40 text-studio-green hover:bg-studio-green/10 transition-colors">
+        ZAMKNIJ
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN TWO-COLUMN STUDIO WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT / MAIN COLUMN: ACTIVE EXERCISE PLAYER (7 cols on lg) -->
+    <section id="panelPlayer" class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- ACTIVE EXERCISE CARD -->
+      <div class="bg-studio-panel border border-studio-border rounded-lg overflow-hidden">
+        <!-- Top Meta Bar -->
+        <div class="px-4 sm:px-5 py-3 border-b border-studio-border bg-studio-bg/50 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="blockBadge" class="font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-studio-accentDim text-studio-accent border border-studio-accent/30">
+              BLOK 1 • LOGOPEDA
+            </span>
+            <span id="stepCounter" class="font-mono text-xs text-studio-muted">
+              KROK 01 / 11
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="stepStatusBadge" class="font-mono text-[11px] px-2 py-0.5 rounded border border-studio-border text-studio-muted">
+              DO WYKONANIA
+            </span>
+          </div>
+        </div>
+
+        <!-- Title & Description -->
+        <div class="p-4 sm:p-6">
+          <h2 id="exerciseTitle" class="text-xl sm:text-2xl font-bold text-studio-text tracking-tight mb-2">
+            Masaż ust
+          </h2>
+          <p id="exerciseDesc" class="text-sm sm:text-base text-studio-text/90 leading-relaxed mb-4">
+            Delikatny, kolisty masaż górnej i dolnej wargi oraz kącików ust opuszkami palców.
+          </p>
+
+          <!-- Technical Cue Box -->
+          <div class="bg-studio-bg border border-studio-border rounded-md p-3.5 mb-5 flex items-start gap-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-studio-accent bg-studio-accentDim px-1.5 py-0.5 rounded mt-0.5 shrink-0">
+              WSKAZÓWKA
+            </div>
+            <p id="exerciseCue" class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+              Rozluźnij mięsień okrężny ust. Bez mocnego dociskania zębów.
+            </p>
+          </div>
+
+          <!-- VISUAL GUIDE CONTAINER (Shown for Steps 1-9) -->
+          <div id="svgGuideContainer" class="bg-studio-bg border border-studio-border rounded-md p-4 mb-5 flex flex-col items-center justify-center relative min-h-[190px]">
+            <span class="absolute top-2.5 left-3 font-mono text-[10px] text-studio-muted/70 tracking-wider uppercase">
+              SCHEMAT RUCHU
+            </span>
+            <div id="svgStage" class="w-full max-w-[280px] h-[160px] flex items-center justify-center">
+              <!-- Injected SVG -->
+            </div>
+          </div>
+
+          <!-- BLOCK 3 SPECIAL PANEL: MODULE SELECTOR + SENTENCE + 3 TEMPOS + METRONOME + MIRROR (Shown for Steps 10-11) -->
+          <div id="block3Container" class="hidden flex-col gap-4 mb-5">
+
+            <!-- Module Selector Bar -->
+            <div class="bg-studio-bg border border-studio-border rounded-md p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                  MODUŁ DNIA <span id="suggestedModuleLabel" class="text-studio-accent"></span>
+                </span>
+                <span id="moduleFocusLabel" class="font-mono text-[11px] text-studio-text/80">
+                  Przejścia s/z/c ↔ sz/cz/ż
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectModule('A')" id="modBtnA" class="font-mono text-xs py-2 px-2 rounded border transition-colors text-center">
+                  MODUŁ A
+                </button>
+                <button onclick="selectModule('B')" id="modBtnB" class="font-mono text-xs py-2 px-2 rounded border transition-colors text-center">
+                  MODUŁ B
+                </button>
+                <button onclick="selectModule('C')" id="modBtnC" class="font-mono text-xs py-2 px-2 rounded border transition-colors text-center">
+                  MODUŁ C
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Sentence Card -->
+            <div class="bg-studio-bg border border-studio-border rounded-md p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="sentenceLabel" class="font-mono text-[11px] uppercase tracking-wider text-studio-accent">
+                  ZDANIE 1 / 2
+                </span>
+                <span class="font-mono text-[10px] text-studio-muted">
+                  PODŚWIETLONE: TRUDNE ZBITKI
+                </span>
+              </div>
+              <p id="activeSentenceText" class="text-lg sm:text-xl font-medium leading-relaxed text-studio-text tracking-normal">
+                <!-- Highlighted sentence injected here -->
+              </p>
+            </div>
+
+            <!-- 3-Tempo Sub-Checklist -->
+            <div class="bg-studio-bg border border-studio-border rounded-md p-3.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-studio-muted mb-2.5">
+                METODA 3 TEMP (KLIKNIJ TEMPO, BY USTAWIĆ METRONOM)
+              </div>
+              <div id="tempoSubList" class="flex flex-col gap-2">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+
+            <!-- Built-in Web Audio Metronome & Mirror Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Metronome Hardware Unit -->
+              <div class="bg-studio-bg border border-studio-border rounded-md p-3.5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">METRONOM (4/4)</span>
+                  <!-- 4-LED Visual Beat Indicator -->
+                  <div class="flex items-center gap-1.5" id="metronomeLeds">
+                    <div class="w-2.5 h-2.5 rounded-full bg-studio-border transition-all duration-75" data-led="0"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-studio-border transition-all duration-75" data-led="1"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-studio-border transition-all duration-75" data-led="2"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-studio-border transition-all duration-75" data-led="3"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-mono text-2xl font-bold text-studio-text tracking-tight">
+                    <span id="bpmDisplay">68</span> <span class="text-xs font-normal text-studio-muted">BPM</span>
+                  </div>
+                  <button id="metronomeToggleBtn" onclick="toggleMetronome()" class="font-mono text-xs font-bold px-3.5 py-2 rounded border border-studio-accent bg-studio-accent text-white hover:bg-studio-accent/90 transition-colors">
+                    START [M]
+                  </button>
+                </div>
+
+                <!-- Presets -->
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="setBpm(68)" class="font-mono text-[11px] py-1.5 rounded bg-studio-panel border border-studio-border hover:border-studio-accent text-studio-text transition-colors">68 BPM</button>
+                  <button onclick="setBpm(88)" class="font-mono text-[11px] py-1.5 rounded bg-studio-panel border border-studio-border hover:border-studio-accent text-studio-text transition-colors">88 BPM</button>
+                  <button onclick="setBpm(105)" class="font-mono text-[11px] py-1.5 rounded bg-studio-panel border border-studio-border hover:border-studio-accent text-studio-text transition-colors">105 BPM</button>
+                </div>
+
+                <!-- Fine Adjust -->
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="adjustBpm(-10)" title="Cofnij tempo przy spięciu szczęki" class="font-mono text-[11px] py-1 rounded bg-studio-panel border border-studio-border hover:border-studio-accent text-studio-accent transition-colors">-10 LUZ</button>
+                  <button onclick="adjustBpm(-5)" class="font-mono text-[11px] py-1 rounded bg-studio-panel border border-studio-border hover:border-studio-text/40 text-studio-muted transition-colors">-5</button>
+                  <button onclick="adjustBpm(5)" class="font-mono text-[11px] py-1 rounded bg-studio-panel border border-studio-border hover:border-studio-text/40 text-studio-muted transition-colors">+5</button>
+                </div>
+              </div>
+
+              <!-- Optional Mirror / Camera Box -->
+              <div class="bg-studio-bg border border-studio-border rounded-md p-3.5 flex flex-col justify-between gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">LUSTRO (KAMERA)</span>
+                  <button id="mirrorToggleBtn" onclick="toggleMirror()" class="font-mono text-[11px] px-2.5 py-1 rounded border border-studio-border bg-studio-panel hover:border-studio-accent text-studio-text transition-colors">
+                    WŁĄCZ
+                  </button>
+                </div>
+
+                <div id="mirrorViewport" class="flex-1 min-h-[118px] rounded bg-studio-panel border border-studio-border flex items-center justify-center overflow-hidden relative">
+                  <div id="mirrorPlaceholder" class="text-center px-3 py-2">
+                    <p class="font-mono text-[11px] text-studio-muted">PODGLĄD WYŁĄCZONY</p>
+                    <p class="text-[11px] text-studio-muted/70 mt-1">Włącz, by kontrolować, czy język nie wchodzi między zęby.</p>
+                  </div>
+                  <video id="mirrorVideo" autoplay playsinline muted class="hidden w-full h-full object-cover mirror-video max-h-[150px]"></video>
+                  <div id="mirrorError" class="hidden text-center px-3 py-2">
+                    <p class="font-mono text-[11px] text-studio-accent">BRAK DOSTĘPU DO KAMERY</p>
+                    <p id="mirrorErrorMsg" class="text-[11px] text-studio-muted mt-1"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAIN TIMER DISPLAY & CONTROLS -->
+          <div class="bg-studio-bg border border-studio-border rounded-md p-4 sm:p-5">
+            <!-- Prep Banner or Timer -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span id="timerStateLabel" class="font-mono text-xs uppercase tracking-wider text-studio-muted">
+                  GOTOWY
+                </span>
+              </div>
+              <div class="font-mono text-xs text-studio-muted">
+                CZAS ĆWICZENIA: <span id="exerciseTotalDur" class="text-studio-text">00:35</span>
+              </div>
+            </div>
+
+            <!-- Big Monospace Countdown -->
+            <div class="flex items-baseline justify-between gap-4 mb-3">
+              <div id="timerDisplay" class="font-mono text-5xl sm:text-6xl font-bold tracking-tight text-studio-text tabular-nums">
+                00:35
+              </div>
+              <div id="prepOverlayText" class="hidden font-mono text-sm sm:text-base font-bold text-studio-accent tracking-wider animate-pulse">
+                PRZYGOTUJ SIĘ...
+              </div>
+            </div>
+
+            <!-- Linear Progress Bar -->
+            <div class="w-full h-2 bg-studio-panel rounded-full overflow-hidden mb-5 border border-studio-border/60">
+              <div id="timerProgressBar" class="h-full bg-studio-accent transition-all duration-200 ease-linear" style="width: 0%;"></div>
+            </div>
+
+            <!-- Primary Transport Controls -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
+              <button onclick="prevExercise()" title="Poprzednie ćwiczenie (Strzałka w lewo)" class="py-3 px-2 rounded-md bg-studio-panel border border-studio-border hover:border-studio-text/40 text-studio-text font-mono text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                <span>←</span> <span class="hidden sm:inline">POPRZ.</span>
+              </button>
+
+              <button id="playPauseBtn" onclick="toggleTimer()" title="Start / Pauza (Spacja)" class="col-span-2 py-3 px-4 rounded-md bg-studio-accent hover:bg-studio-accent/90 text-white font-mono text-sm font-bold tracking-wider transition-colors flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(255,90,31,0.25)]">
+                <span id="playPauseIcon">▶</span>
+                <span id="playPauseText">START</span>
+              </button>
+
+              <button onclick="nextExercise()" title="Następne ćwiczenie (Strzałka w prawo)" class="py-3 px-2 rounded-md bg-studio-panel border border-studio-border hover:border-studio-text/40 text-studio-text font-mono text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                <span class="hidden sm:inline">NAST.</span> <span>→</span>
+              </button>
+            </div>
+
+            <!-- Secondary Toggles & Reset -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-studio-border">
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="toggleAutoAdvance" checked class="accent-[#FF5A1F] w-3.5 h-3.5 rounded bg-studio-panel border-studio-border" />
+                  <span class="font-mono text-[11px] text-studio-muted">AUTO-PRZEJŚCIE</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="togglePrep" checked class="accent-[#FF5A1F] w-3.5 h-3.5 rounded bg-studio-panel border-studio-border" />
+                  <span class="font-mono text-[11px] text-studio-muted">ODLICZANIE 3-2-1</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="toggleSound" checked class="accent-[#FF5A1F] w-3.5 h-3.5 rounded bg-studio-panel border-studio-border" />
+                  <span class="font-mono text-[11px] text-studio-muted">DŹWIĘK</span>
+                </label>
+              </div>
+
+              <button onclick="resetCurrentTimer()" class="font-mono text-[11px] text-studio-muted hover:text-studio-text px-2.5 py-1 rounded border border-studio-border hover:border-studio-text/40 transition-colors">
+                ↺ RESETUJ
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Keyboard Shortcuts Footer Note (Desktop) -->
+      <div class="hidden lg:flex items-center justify-between px-1 text-[11px] font-mono text-studio-muted/70">
+        <span>SKRÓTY: [SPACJA] START/PAUZA • [←/→] ZMIANA ĆWICZENIA • [M] METRONOM</span>
+        <span>CZAS CAŁKOWITY: 10:00</span>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: CHECKLIST, PROGRESS & STREAK (5 cols on lg) -->
+    <aside id="panelChecklist" class="hidden lg:flex lg:col-span-5 flex-col gap-5">
+
+      <!-- SESSION PROGRESS & 7-DAY STREAK CARD -->
+      <div class="bg-studio-panel border border-studio-border rounded-lg p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-studio-text">POSTĘP SESJI</h3>
+            <p class="font-mono text-[11px] text-studio-muted mt-0.5">
+              POZOSTAŁO: <span id="remainingTimeText" class="text-studio-text">10:00</span>
+            </p>
+          </div>
+          <div class="text-right">
+            <span id="progressCountText" class="font-mono text-lg font-bold text-studio-text">0 / 11</span>
+          </div>
+        </div>
+
+        <!-- Overall Session Bar -->
+        <div class="w-full h-2 bg-studio-bg rounded-full overflow-hidden mb-4 border border-studio-border">
+          <div id="overallProgressBar" class="h-full bg-studio-green transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- 7-Day History Strip -->
+        <div class="pt-3 border-t border-studio-border">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] text-studio-muted uppercase tracking-wider">OSTATNIE 7 DNI</span>
+            <span id="streakDetailText" class="font-mono text-[11px] text-studio-green font-semibold">SERIA: 0 DNI</span>
+          </div>
+          <div id="historyStrip" class="grid grid-cols-7 gap-1.5 mb-3">
+            <!-- 7 day pills injected via JS -->
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-studio-border/60">
+            <span id="resetConfirmHint" class="font-mono text-[10px] text-studio-muted">ZAPIS AUTOMATYCZNY W PRZEGLĄDARCE</span>
+            <button id="resetDayBtn" onclick="handleResetDayClick()" class="font-mono text-[11px] text-studio-muted hover:text-studio-accent transition-colors">
+              RESETUJ DZIEŃ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHECKLIST CARD -->
+      <div class="bg-studio-panel border border-studio-border rounded-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-studio-border bg-studio-bg/50 flex items-center justify-between">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-studio-text">PLAN TRENINGOWY (11 KROKÓW)</h3>
+          <span class="font-mono text-[11px] text-studio-muted">10:00</span>
+        </div>
+
+        <div id="checklistContainer" class="divide-y divide-studio-border/70">
+          <!-- Grouped checklist injected via JS -->
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS: EXACT 3-BLOCK ROUTINE (11 STEPS = 600s = 10:00)
+    // =========================================================================
+    const EXERCISES = [
+      // BLOK 1: ZESTAW OD LOGOPEDY (270s = 4:30)
+      {
+        id: 1,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Masaż ust',
+        duration: 35,
+        desc: 'Delikatny, kolisty masaż górnej i dolnej wargi oraz kącików ust opuszkami palców.',
+        cue: 'Rozluźnij mięsień okrężny ust. Bez mocnego dociskania zębów.',
+        svgKey: 'masaz_ust'
+      },
+      {
+        id: 2,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Parskanie wargami (Lip Trills)',
+        duration: 40,
+        desc: 'Luźne wargi wprawiane w drganie równym strumieniem powietrza (brrrrr).',
+        cue: 'Żuchwa całkowicie luźna, nie wysuwaj brody do przodu. Równy wydech z przepony.',
+        svgKey: 'parskanie'
+      },
+      {
+        id: 3,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Nadymanie policzków',
+        duration: 35,
+        desc: 'Nadmuchaj oba policzki powietrzem, a następnie powoli przetaczaj powietrze z lewego do prawego policzka.',
+        cue: 'Usta szczelnie, ale lekko domknięte. Rozciągasz mięśnie policzkowe, które kompensują pracę języka.',
+        svgKey: 'policzki'
+      },
+      {
+        id: 4,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Rybka i uśmiech na zmianę',
+        duration: 40,
+        desc: 'Naprzemienne wciąganie policzków do środka (rybka) i szeroki, luźny uśmiech bez zaciskania zębów.',
+        cue: 'Płynne przejścia co 2–3 sekundy. Pilnuj, żeby szyja i barki pozostały rozluźnione.',
+        svgKey: 'rybka_usmiech'
+      },
+      {
+        id: 5,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Podnoszenie środka języka',
+        duration: 40,
+        desc: 'Włóż czyste palce głęboko pod język i delikatnie unoś środek języka w stronę podniebienia (pionizacja).',
+        cue: 'Ruch powolny, z wyczuciem. Dopuszczalne uczucie rozciągania, ZERO ostrego bólu.',
+        svgKey: 'podnoszenie_jezyka'
+      },
+      {
+        id: 6,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Rozmasowywanie pod językiem',
+        duration: 40,
+        desc: 'Powolne rozmasowywanie tkanek w dnie jamy ustnej pod językiem (okolice wędzidełka).',
+        cue: 'Rozbijasz napięcia trzymające język na dole. Jeśli czujesz odruch obronnego spięcia – zmniejsz nacisk.',
+        svgKey: 'masaz_pod_jezykiem'
+      },
+      {
+        id: 7,
+        block: 1,
+        blockName: 'BLOK 1 • LOGOPEDA',
+        title: 'Ucisk pod językiem i pod brodą',
+        duration: 40,
+        desc: 'Jednocześnie uciskaj palcem dno jamy ustnej pod językiem i drugim palcem od zewnątrz pod brodą – jakby palce miały się zetknąć.',
+        cue: 'Rozluźnia mięśnie nadgnykowe (kluczowe dla wolnej krtani w śpiewie i luzu w rapie). Oddychaj spokojnie nosem.',
+        svgKey: 'ucisk_broda'
+      },
+      // BLOK 2: ROZRUCH SOVT – SŁOMKA (120s = 2:00)
+      {
+        id: 8,
+        block: 2,
+        blockName: 'BLOK 2 • SOVT SŁOMKA',
+        title: 'SOVT: Równy dźwięk (ciśnienie)',
+        duration: 60,
+        desc: 'Włóż słomkę do kubka z 3–4 cm wody (lub dmuchaj w samą słomkę) i wydawaj długi, równy dźwięk „uuu” na jednym tonie.',
+        cue: 'Bąbelki mają być równe od początku do końca wydechu. Buduje kontrolę oddechu pod długie wersy.',
+        svgKey: 'sovt_rowny'
+      },
+      {
+        id: 9,
+        block: 2,
+        blockName: 'BLOK 2 • SOVT SŁOMKA',
+        title: 'SOVT: Syrena góra–dół',
+        duration: 60,
+        desc: 'Przez słomkę w wodzie (lub na sucho) rób płynne przejazdy głosem z niskiego tonu w górę i z powrotem w dół jak syrena.',
+        cue: 'Zero siłowania się gardłem. Rozgrzewa struny pod śpiew i zdejmuje zacisk przed rapowaniem.',
+        svgKey: 'sovt_syrena'
+      },
+      // BLOK 3: ARTYKULACJA – METODA 3 TEMP (210s = 3:30)
+      {
+        id: 10,
+        block: 3,
+        blockName: 'BLOK 3 • ARTYKULACJA',
+        title: 'Artykulacja: Zdanie 1 (3 tempa)',
+        duration: 105,
+        desc: 'Przerób poniższe zdanie w trzech tempach: kontrolnym (z lustrem), rytmicznym (na jednym oddechu) oraz docelowym.',
+        cue: 'Przy s, z, c czubek języka zostaje za dolnymi zębami. Jeśli szczęka się spina – cofnij tempo o 10 BPM.',
+        sentenceIndex: 0
+      },
+      {
+        id: 11,
+        block: 3,
+        blockName: 'BLOK 3 • ARTYKULACJA',
+        title: 'Artykulacja: Zdanie 2 (3 tempa)',
+        duration: 105,
+        desc: 'Drugie zdanie z wybranego modułu. Zachowaj lekkość i małe ruchy warg oraz języka, bez siłowego dociskania.',
+        cue: 'Nawijaj na 70% głośności. Szybkość i wyrazistość wynikają z luzu, nie z krzyku.',
+        sentenceIndex: 1
+      }
+    ];
+
+    const BLOCK_META = {
+      1: { title: 'BLOK 1: ZESTAW OD LOGOPEDY', durationLabel: '4:30' },
+      2: { title: 'BLOK 2: ROZRUCH SOVT – SŁOMKA', durationLabel: '2:00' },
+      3: { title: 'BLOK 3: ARTYKULACJA – 3 TEMPA', durationLabel: '3:30' }
+    };
+
+    const MODULES = {
+      A: {
+        name: 'Moduł A',
+        focus: 'Przejścia s/z/c ↔ sz/cz/ż',
+        sentences: [
+          'Cyfrowa cisza niszczy zmysły, a zaszczyt często znaczy znacznie mniej niż szacunek.',
+          'Scena to selekcja, gdzie zysk zasłania sens, a fałszywy szum zagłusza czysty sygnał.'
+        ],
+        highlightRegex: /(sz|cz|ż|ć|sc|s|z|c)/gi
+      },
+      B: {
+        name: 'Moduł B',
+        focus: 'Skoki k/g ↔ r/l',
+        sentences: [
+          'Krótki kontrakt, gorzka gra – każdy krok generuje konkretny rachunek i kryzys zaufania.',
+          'Algorytm kradnie kontrolę, a reguły gry kruszą kruchy komfort globalnej kultury.'
+        ],
+        highlightRegex: /(kr|gr|rk|lg|kl|gl|kt|tr|k|g|r|l)/gi
+      },
+      C: {
+        name: 'Moduł C',
+        focus: 'Gęste zbitki + oddech',
+        sentences: [
+          'Ostrze w trzcinie błyszczy w mroku, a przestrzeń wokół trzeszczy pod ciężarem straconych szans.',
+          'Wstrzymany oddech, precyzyjny strzał – bezstronna statystyka bezlitośnie rozlicza każdą sprzeczność.'
+        ],
+        highlightRegex: /(wstrz|trzc|strz|trzesz|prz|szcz|sprz|str|st|cz|sz)/gi
+      }
+    };
+
+    const TEMPO_STEPS = [
+      { id: 't1', bpm: 68, label: '68 BPM – Tempo kontrolne', detail: '2 powt. z lustrem: pilnuj, by język NIE wychodził między zęby' },
+      { id: 't2', bpm: 88, label: '88 BPM – Tempo rytmiczne', detail: '2 powt. na 1 oddechu, 70% głośności, bez krzyku' },
+      { id: 't3', bpm: 105, label: '105 BPM – Tempo docelowe', detail: '1 powt. na pełnym luzie; jeśli szczęka się spina, cofnij o 10 BPM' }
+    ];
+
+    // =========================================================================
+    // 2. SVG TECHNICAL DIAGRAMS (Crisp Animated Vectors for Steps 1-9)
+    // =========================================================================
+    const SVGS = {
+      masaz_ust: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Lips outline -->
+          <path d="M55 72 Q85 48 120 58 Q155 48 185 72 Q155 98 120 94 Q85 98 55 72 Z" stroke="#F2F4F8" stroke-width="2" fill="#14161A"/>
+          <path d="M58 72 Q120 76 182 72" stroke="#8A93A2" stroke-width="1.5"/>
+          <!-- Circular massage rings -->
+          <g class="anim-spin">
+            <circle cx="82" cy="72" r="18" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18 8"/>
+            <polygon points="82,50 87,56 77,56" fill="#FF5A1F"/>
+          </g>
+          <g class="anim-spin-rev">
+            <circle cx="158" cy="72" r="18" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18 8"/>
+            <polygon points="158,50 163,56 153,56" fill="#FF5A1F"/>
+          </g>
+          <text x="120" y="124" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">KOLISTY MASAŻ OPUSZKAMI</text>
+        </svg>
+      `,
+      parskanie: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Side profile lips -->
+          <path d="M55 30 Q75 45 72 62 Q82 68 72 74 Q82 80 70 88 Q72 105 55 115" stroke="#F2F4F8" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Vibrating airflow waves -->
+          <path d="M90 56 Q105 48 120 56 T150 56 T180 56" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" class="anim-wave"/>
+          <path d="M90 72 Q105 64 120 72 T150 72 T180 72" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" class="anim-wave-2"/>
+          <path d="M90 88 Q105 80 120 88 T150 88 T180 88" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" class="anim-wave-3"/>
+          <text x="120" y="126" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">RÓWNY STRUMIEŃ • LUŹNE WARGI</text>
+        </svg>
+      `,
+      policzki: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Face oval -->
+          <rect x="72" y="20" width="96" height="96" rx="44" stroke="#8A93A2" stroke-width="1.8"/>
+          <!-- Closed lips -->
+          <line x1="104" y1="84" x2="136" y2="84" stroke="#F2F4F8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Left & Right Cheek Air Pockets -->
+          <circle cx="80" cy="74" r="15" stroke="#FF5A1F" stroke-width="2" fill="rgba(255,90,31,0.16)" class="anim-cheek-l"/>
+          <circle cx="160" cy="74" r="15" stroke="#FF5A1F" stroke-width="2" fill="rgba(255,90,31,0.16)" class="anim-cheek-r"/>
+          <!-- Transfer arrows -->
+          <path d="M102 64 L138 64" stroke="#F2F4F8" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="142,64 135,60 135,68" fill="#F2F4F8"/>
+          <polygon points="98,64 105,60 105,68" fill="#F2F4F8"/>
+          <text x="120" y="130" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">PRZETACZANIE POWIETRZA L ↔ P</text>
+        </svg>
+      `,
+      rybka_usmiech: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Face frame -->
+          <rect x="70" y="18" width="100" height="94" rx="42" stroke="#8A93A2" stroke-width="1.6"/>
+          <!-- Animated mouth width -->
+          <g class="anim-fish-smile">
+            <path d="M88 74 Q120 92 152 74 Q120 62 88 74 Z" stroke="#FF5A1F" stroke-width="2.2" fill="rgba(255,90,31,0.15)"/>
+          </g>
+          <!-- Side arrows -->
+          <path d="M44 72 L62 72" stroke="#F2F4F8" stroke-width="1.8"/>
+          <polygon points="64,72 58,68 58,76" fill="#F2F4F8"/>
+          <path d="M196 72 L178 72" stroke="#F2F4F8" stroke-width="1.8"/>
+          <polygon points="176,72 182,68 182,76" fill="#F2F4F8"/>
+          <text x="120" y="128" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">RYBKA ↔ SZEROKI UŚMIECH</text>
+        </svg>
+      `,
+      podnoszenie_jezyka: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Palate arch (roof of mouth) -->
+          <path d="M55 44 Q120 20 185 52" stroke="#F2F4F8" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="120" y="24" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="9">PODNIEBIENIE</text>
+          <!-- Lower jaw base -->
+          <path d="M60 104 Q120 112 180 100" stroke="#8A93A2" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Tongue lifting up -->
+          <g class="anim-lift">
+            <path d="M72 86 Q120 62 168 84 Q120 96 72 86 Z" stroke="#FF5A1F" stroke-width="2.2" fill="rgba(255,90,31,0.18)"/>
+            <!-- Upward arrow -->
+            <line x1="120" y1="82" x2="120" y2="54" stroke="#FF5A1F" stroke-width="2.2"/>
+            <polygon points="120,48 114,57 126,57" fill="#FF5A1F"/>
+          </g>
+          <text x="120" y="128" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">PIONIZACJA ŚRODKA JĘZYKA ↑</text>
+        </svg>
+      `,
+      masaz_pod_jezykiem: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Side mouth profile -->
+          <path d="M55 42 Q125 26 185 48" stroke="#8A93A2" stroke-width="1.6"/>
+          <!-- Tongue lifted slightly -->
+          <path d="M72 64 Q120 44 166 68" stroke="#F2F4F8" stroke-width="2" stroke-linecap="round"/>
+          <!-- Floor of mouth -->
+          <path d="M65 98 Q120 106 178 96" stroke="#8A93A2" stroke-width="1.8"/>
+          <!-- Pulsing massage zone under tongue -->
+          <circle cx="118" cy="84" r="14" stroke="#FF5A1F" stroke-width="2" fill="rgba(255,90,31,0.18)" class="anim-pulse"/>
+          <circle cx="118" cy="84" r="5" fill="#FF5A1F"/>
+          <text x="120" y="128" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">ROZMASOWANIE DNA JAMY USTNEJ</text>
+        </svg>
+      `,
+      ucisk_broda: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Tongue & Chin Cross-section -->
+          <path d="M68 58 Q120 46 172 62" stroke="#F2F4F8" stroke-width="2" stroke-linecap="round"/>
+          <!-- Tissue band (floor of mouth / suprahyoid) -->
+          <rect x="76" y="72" width="88" height="14" rx="7" fill="rgba(255,90,31,0.15)" stroke="#FF5A1F" stroke-width="1.5"/>
+          <!-- Top opposing arrow (inside under tongue) -->
+          <g class="anim-pinch-top">
+            <line x1="120" y1="42" x2="120" y2="66" stroke="#FF5A1F" stroke-width="2.4"/>
+            <polygon points="120,71 114,62 126,62" fill="#FF5A1F"/>
+          </g>
+          <!-- Bottom opposing arrow (outside under chin) -->
+          <g class="anim-pinch-bottom">
+            <line x1="120" y1="114" x2="120" y2="92" stroke="#10D97B" stroke-width="2.4"/>
+            <polygon points="120,87 114,96 126,96" fill="#10D97B"/>
+          </g>
+          <text x="120" y="130" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">UCISK: POD JĘZYKIEM ↓ ↑ POD BRODĄ</text>
+        </svg>
+      `,
+      sovt_rowny: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Cup -->
+          <path d="M46 46 L54 110 L106 110 L114 46" stroke="#F2F4F8" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Water level -->
+          <path d="M51 74 L109 74" stroke="#8A93A2" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <path d="M51 74 L54 110 L106 110 L109 74 Z" fill="rgba(255,90,31,0.1)"/>
+          <!-- Straw -->
+          <line x1="88" y1="22" x2="76" y2="98" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Bubbles -->
+          <circle cx="72" cy="90" r="3" fill="#FF5A1F" class="anim-bubble-1"/>
+          <circle cx="82" cy="92" r="2.5" fill="#FF5A1F" class="anim-bubble-2"/>
+          <circle cx="76" cy="86" r="3.5" fill="#FF5A1F" class="anim-bubble-3"/>
+          <!-- Flat steady pitch line -->
+          <line x1="132" y1="74" x2="216" y2="74" stroke="#10D97B" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="174" y="62" text-anchor="middle" fill="#10D97B" font-family="JetBrains Mono" font-size="10">RÓWNY TON "UUU"</text>
+          <text x="120" y="130" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">STAŁE CIŚNIENIE I BĄBELKI</text>
+        </svg>
+      `,
+      sovt_syrena: `
+        <svg viewBox="0 0 240 140" class="w-full h-full" fill="none">
+          <!-- Cup -->
+          <path d="M40 46 L48 110 L98 110 L106 46" stroke="#F2F4F8" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M45 74 L101 74" stroke="#8A93A2" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <line x1="82" y1="22" x2="70" y2="98" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="68" cy="88" r="3" fill="#FF5A1F" class="anim-bubble-1"/>
+          <circle cx="76" cy="92" r="2.5" fill="#FF5A1F" class="anim-bubble-2"/>
+          <!-- Smooth undulating siren wave -->
+          <path d="M122 92 C142 92, 146 42, 168 42 C190 42, 194 92, 214 92" stroke="#FF5A1F" stroke-width="2.8" stroke-linecap="round" class="anim-siren"/>
+          <text x="168" y="32" text-anchor="middle" fill="#FF5A1F" font-family="JetBrains Mono" font-size="10">SYRENA GÓRA–DÓŁ</text>
+          <text x="120" y="130" text-anchor="middle" fill="#8A93A2" font-family="JetBrains Mono" font-size="10">PŁYNNE PRZEJAZDY BEZ ZACISKU</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'trening_aparatu_mowy_v1';
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getSuggestedModule() {
+      const day = new Date().getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+      if (day === 1 || day === 4) return 'A';
+      if (day === 2 || day === 5) return 'B';
+      if (day === 3 || day === 6) return 'C';
+      return 'A'; // Sunday default (user can switch freely)
+    }
+
+    let persisted = loadStorage();
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { /* ignore */ }
+      return {
+        completedByDate: {}, // { 'YYYY-MM-DD': [1, 2, ...] }
+        selectedModule: getSuggestedModule()
+      };
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+      } catch (e) { /* ignore */ }
+    }
+
+    const todayKey = getTodayKey();
+    if (!persisted.completedByDate[todayKey]) {
+      persisted.completedByDate[todayKey] = [];
+    }
+
+    let state = {
+      currentIndex: 0,
+      timeLeft: EXERCISES[0].duration,
+      isRunning: false,
+      isPrepping: false,
+      prepCount: 3,
+      timerInterval: null,
+      selectedModule: persisted.selectedModule || getSuggestedModule(),
+      tempoChecks: { 10: {}, 11: {} },
+      bpm: 68,
+      metronomeRunning: false,
+      metronomeInterval: null,
+      metronomeBeat: 0,
+      mirrorStream: null,
+      resetConfirmPending: false,
+      bannerDismissed: false
+    };
+
+    // =========================================================================
+    // 4. WEB AUDIO API (Synthesized Timer Beeps & Crisp Metronome)
+    // =========================================================================
+    let audioCtx = null;
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, durationSec, type = 'sine', gainVal = 0.14) {
+      if (!document.getElementById('toggleSound').checked) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + durationSec);
+    }
+
+    function playFinishChime() {
+      if (!document.getElementById('toggleSound').checked) return;
+      playTone(587.33, 0.14, 'triangle', 0.15); // D5
+      setTimeout(() => playTone(880, 0.28, 'triangle', 0.15), 110); // A5
+    }
+
+    function playMetronomeClick(isAccent) {
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(isAccent ? 1200 : 780, now);
+      gain.gain.setValueAtTime(isAccent ? 0.24 : 0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    // =========================================================================
+    // 5. TIMER ENGINE
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      ensureAudioContext();
+      if (state.isRunning || state.isPrepping) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      const ex = EXERCISES[state.currentIndex];
+      if (state.timeLeft <= 0) {
+        state.timeLeft = ex.duration;
+      }
+
+      const usePrep = document.getElementById('togglePrep').checked;
+      if (usePrep && state.timeLeft === ex.duration) {
+        state.isPrepping = true;
+        state.prepCount = 3;
+        updateTimerUI();
+        playTone(440, 0.09, 'sine', 0.12);
+
+        state.timerInterval = setInterval(() => {
+          state.prepCount--;
+          if (state.prepCount > 0) {
+            playTone(440, 0.09, 'sine', 0.12);
+            updateTimerUI();
+          } else {
+            clearInterval(state.timerInterval);
+            state.isPrepping = false;
+            playTone(880, 0.14, 'sine', 0.16);
+            beginMainCountdown();
+          }
+        }, 1000);
+      } else {
+        beginMainCountdown();
+      }
+    }
+
+    function beginMainCountdown() {
+      state.isRunning = true;
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        if (state.timeLeft <= 3 && state.timeLeft > 0) {
+          playTone(520, 0.08, 'sine', 0.1);
+        }
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          clearInterval(state.timerInterval);
+          state.isRunning = false;
+          playFinishChime();
+          markCompleted(EXERCISES[state.currentIndex].id, true);
+          updateTimerUI();
+
+          const autoAdv = document.getElementById('toggleAutoAdvance').checked;
+          if (autoAdv && state.currentIndex < EXERCISES.length - 1) {
+            setTimeout(() => {
+              loadExercise(state.currentIndex + 1, true);
+            }, 900);
+          }
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(state.timerInterval);
+      state.isRunning = false;
+      state.isPrepping = false;
+      updateTimerUI();
+    }
+
+    function resetCurrentTimer() {
+      pauseTimer();
+      state.timeLeft = EXERCISES[state.currentIndex].duration;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const ex = EXERCISES[state.currentIndex];
+      const display = document.getElementById('timerDisplay');
+      const prepText = document.getElementById('prepOverlayText');
+      const stateLabel = document.getElementById('timerStateLabel');
+      const bar = document.getElementById('timerProgressBar');
+      const btnIcon = document.getElementById('playPauseIcon');
+      const btnText = document.getElementById('playPauseText');
+
+      if (state.isPrepping) {
+        display.textContent = `00:0${state.prepCount}`;
+        display.classList.add('text-studio-accent');
+        prepText.classList.remove('hidden');
+        stateLabel.textContent = 'PRZYGOTOWANIE';
+        btnIcon.textContent = '❚❚';
+        btnText.textContent = 'PAUZA';
+        return;
+      }
+
+      display.classList.remove('text-studio-accent');
+      prepText.classList.add('hidden');
+      display.textContent = formatTime(state.timeLeft);
+
+      const pct = ((ex.duration - state.timeLeft) / ex.duration) * 100;
+      bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      if (state.isRunning) {
+        stateLabel.textContent = 'W TRAKCIE';
+        btnIcon.textContent = '❚❚';
+        btnText.textContent = 'PAUZA';
+      } else if (state.timeLeft === 0) {
+        stateLabel.textContent = 'UKOŃCZONO';
+        btnIcon.textContent = '↺';
+        btnText.textContent = 'POWTÓRZ';
+      } else {
+        stateLabel.textContent = state.timeLeft < ex.duration ? 'WSTRZYMANO' : 'GOTOWY';
+        btnIcon.textContent = '▶';
+        btnText.textContent = 'START';
+      }
+    }
+
+    // =========================================================================
+    // 6. EXERCISE NAVIGATION & RENDERING
+    // =========================================================================
+    function loadExercise(index, autoStart = false) {
+      pauseTimer();
+      if (index < 0 || index >= EXERCISES.length) return;
+
+      // If leaving Block 3, stop metronome & mirror to save resources
+      if (EXERCISES[index].block !== 3) {
+        stopMetronome();
+        stopMirror();
+      }
+
+      state.currentIndex = index;
+      const ex = EXERCISES[index];
+      state.timeLeft = ex.duration;
+
+      // Update Header & Text
+      document.getElementById('blockBadge').textContent = ex.blockName;
+      document.getElementById('stepCounter').textContent = `KROK ${String(ex.id).padStart(2, '0')} / 11`;
+      document.getElementById('exerciseTitle').textContent = ex.title;
+      document.getElementById('exerciseDesc').textContent = ex.desc;
+      document.getElementById('exerciseCue').textContent = ex.cue;
+      document.getElementById('exerciseTotalDur').textContent = formatTime(ex.duration);
+
+      // Completed status badge
+      const isDone = isExerciseDone(ex.id);
+      const statusBadge = document.getElementById('stepStatusBadge');
+      if (isDone) {
+        statusBadge.textContent = '✓ UKOŃCZONE';
+        statusBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded border border-studio-green/40 bg-studio-greenDim text-studio-green';
+      } else {
+        statusBadge.textContent = 'DO WYKONANIA';
+        statusBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded border border-studio-border text-studio-muted';
+      }
+
+      // Toggle SVG Guide vs Block 3 Panel
+      const svgBox = document.getElementById('svgGuideContainer');
+      const b3Box = document.getElementById('block3Container');
+      if (ex.block === 3) {
+        svgBox.classList.add('hidden');
+        b3Box.classList.remove('hidden');
+        b3Box.classList.add('flex');
+        renderBlock3Content();
+      } else {
+        svgBox.classList.remove('hidden');
+        b3Box.classList.add('hidden');
+        b3Box.classList.remove('flex');
+        document.getElementById('svgStage').innerHTML = SVGS[ex.svgKey] || '';
+      }
+
+      updateTimerUI();
+      renderChecklist();
+
+      if (autoStart) {
+        startTimer();
+      }
+    }
+
+    function prevExercise() {
+      if (state.currentIndex > 0) loadExercise(state.currentIndex - 1);
+    }
+
+    function nextExercise() {
+      if (state.currentIndex < EXERCISES.length - 1) loadExercise(state.currentIndex + 1);
+    }
+
+    // =========================================================================
+    // 7. BLOCK 3: MODULES, HIGHLIGHTING, 3-TEMPO SUB-CHECKLIST, METRONOME, MIRROR
+    // =========================================================================
+    function selectModule(modKey) {
+      state.selectedModule = modKey;
+      persisted.selectedModule = modKey;
+      saveStorage();
+      renderBlock3Content();
+    }
+
+    function highlightSentence(text, regex) {
+      return text.replace(regex, '<span class="cluster-hi">$1</span>');
+    }
+
+    function renderBlock3Content() {
+      const ex = EXERCISES[state.currentIndex];
+      if (ex.block !== 3) return;
+
+      const suggested = getSuggestedModule();
+      const dayNames = ['Ndz', 'Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob'];
+      const todayName = dayNames[new Date().getDay()];
+      document.getElementById('suggestedModuleLabel').textContent = `(${todayName} → sugerowany ${suggested})`;
+
+      const mod = MODULES[state.selectedModule];
+      document.getElementById('moduleFocusLabel').textContent = mod.focus;
+
+      ['A', 'B', 'C'].forEach(k => {
+        const btn = document.getElementById(`modBtn${k}`);
+        if (k === state.selectedModule) {
+          btn.className = 'font-mono text-xs py-2 px-2 rounded border border-studio-accent bg-studio-accentDim text-studio-accent font-bold transition-colors text-center';
+        } else {
+          btn.className = 'font-mono text-xs py-2 px-2 rounded border border-studio-border bg-studio-panel text-studio-muted hover:text-studio-text transition-colors text-center';
+        }
+      });
+
+      const sIdx = ex.sentenceIndex || 0;
+      document.getElementById('sentenceLabel').textContent = `ZDANIE ${sIdx + 1} / 2 • ${mod.name.toUpperCase()}`;
+      document.getElementById('activeSentenceText').innerHTML = highlightSentence(mod.sentences[sIdx], mod.highlightRegex);
+
+      // Render 3-tempo sub-checklist
+      const listEl = document.getElementById('tempoSubList');
+      listEl.innerHTML = TEMPO_STEPS.map(t => {
+        const checked = !!(state.tempoChecks[ex.id] && state.tempoChecks[ex.id][t.id]);
+        return `
+          <div class="flex items-start gap-2.5 p-2 rounded border ${checked ? 'border-studio-green/30 bg-studio-greenDim/40' : 'border-studio-border bg-studio-panel/60'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTempoCheck(${ex.id}, '${t.id}')" class="mt-1 accent-[#10D97B] w-3.5 h-3.5 cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="setBpm(${t.bpm})" class="font-mono text-xs font-bold text-left ${checked ? 'text-studio-green line-through' : 'text-studio-text hover:text-studio-accent'} transition-colors">
+                  ${t.label}
+                </button>
+                <button onclick="setBpm(${t.bpm})" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-studio-bg border border-studio-border text-studio-accent hover:border-studio-accent shrink-0">
+                  USTAW ${t.bpm}
+                </button>
+              </div>
+              <p class="text-[11px] text-studio-muted mt-0.5 leading-snug">${t.detail}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTempoCheck(exId, tempoId) {
+      if (!state.tempoChecks[exId]) state.tempoChecks[exId] = {};
+      state.tempoChecks[exId][tempoId] = !state.tempoChecks[exId][tempoId];
+      renderBlock3Content();
+    }
+
+    // Metronome Logic
+    function setBpm(val) {
+      state.bpm = Math.max(40, Math.min(180, val));
+      document.getElementById('bpmDisplay').textContent = state.bpm;
+      if (state.metronomeRunning) {
+        stopMetronome();
+        startMetronome();
+      }
+    }
+
+    function adjustBpm(delta) {
+      setBpm(state.bpm + delta);
+    }
+
+    function toggleMetronome() {
+      ensureAudioContext();
+      if (state.metronomeRunning) {
+        stopMetronome();
+      } else {
+        startMetronome();
+      }
+    }
+
+    function startMetronome() {
+      state.metronomeRunning = true;
+      state.metronomeBeat = 0;
+      const btn = document.getElementById('metronomeToggleBtn');
+      btn.textContent = 'STOP [M]';
+      btn.className = 'font-mono text-xs font-bold px-3.5 py-2 rounded border border-studio-text/40 bg-studio-panel text-studio-text hover:border-studio-accent transition-colors';
+
+      const tick = () => {
+        const beat = state.metronomeBeat % 4;
+        playMetronomeClick(beat === 0);
+        updateMetronomeLeds(beat);
+        state.metronomeBeat++;
+      };
+
+      tick();
+      const intervalMs = (60 / state.bpm) * 1000;
+      state.metronomeInterval = setInterval(tick, intervalMs);
+    }
+
+    function stopMetronome() {
+      state.metronomeRunning = false;
+      clearInterval(state.metronomeInterval);
+      const btn = document.getElementById('metronomeToggleBtn');
+      if (btn) {
+        btn.textContent = 'START [M]';
+        btn.className = 'font-mono text-xs font-bold px-3.5 py-2 rounded border border-studio-accent bg-studio-accent text-white hover:bg-studio-accent/90 transition-colors';
+      }
+      updateMetronomeLeds(-1);
+    }
+
+    function updateMetronomeLeds(activeBeat) {
+      const leds = document.querySelectorAll('#metronomeLeds [data-led]');
+      leds.forEach((el, idx) => {
+        el.classList.remove('led-active', 'led-accent-1');
+        if (idx === activeBeat) {
+          el.classList.add(idx === 0 ? 'led-accent-1' : 'led-active');
+        }
+      });
+    }
+
+    // Mirror / Camera Preview Logic
+    async function toggleMirror() {
+      if (state.mirrorStream) {
+        stopMirror();
+        return;
+      }
+
+      const btn = document.getElementById('mirrorToggleBtn');
+      const placeholder = document.getElementById('mirrorPlaceholder');
+      const video = document.getElementById('mirrorVideo');
+      const errBox = document.getElementById('mirrorError');
+      const errMsg = document.getElementById('mirrorErrorMsg');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        placeholder.classList.add('hidden');
+        errBox.classList.remove('hidden');
+        errMsg.textContent = 'Twoja przeglądarka nie obsługuje podglądu kamery w tym trybie.';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        state.mirrorStream = stream;
+        video.srcObject = stream;
+        placeholder.classList.add('hidden');
+        errBox.classList.add('hidden');
+        video.classList.remove('hidden');
+        btn.textContent = 'WYŁĄCZ';
+        btn.className = 'font-mono text-[11px] px-2.5 py-1 rounded border border-studio-accent bg-studio-accentDim text-studio-accent transition-colors';
+      } catch (err) {
+        placeholder.classList.add('hidden');
+        video.classList.add('hidden');
+        errBox.classList.remove('hidden');
+        errMsg.textContent = 'Odmówiono dostępu lub brak podłączonej kamery. Możesz użyć zwykłego lusterka.';
+      }
+    }
+
+    function stopMirror() {
+      if (state.mirrorStream) {
+        state.mirrorStream.getTracks().forEach(t => t.stop());
+        state.mirrorStream = null;
+      }
+      const video = document.getElementById('mirrorVideo');
+      const placeholder = document.getElementById('mirrorPlaceholder');
+      const errBox = document.getElementById('mirrorError');
+      const btn = document.getElementById('mirrorToggleBtn');
+      if (video) {
+        video.srcObject = null;
+        video.classList.add('hidden');
+      }
+      if (placeholder) placeholder.classList.remove('hidden');
+      if (errBox) errBox.classList.add('hidden');
+      if (btn) {
+        btn.textContent = 'WŁĄCZ';
+        btn.className = 'font-mono text-[11px] px-2.5 py-1 rounded border border-studio-border bg-studio-panel hover:border-studio-accent text-studio-text transition-colors';
+      }
+    }
+
+    // =========================================================================
+    // 8. CHECKLIST, STREAK & PROGRESS MANAGEMENT
+    // =========================================================================
+    function isExerciseDone(id) {
+      return (persisted.completedByDate[todayKey] || []).includes(id);
+    }
+
+    function markCompleted(id, done) {
+      const arr = persisted.completedByDate[todayKey] || [];
+      const exists = arr.includes(id);
+      if (done && !exists) {
+        arr.push(id);
+      } else if (!done && exists) {
+        const idx = arr.indexOf(id);
+        arr.splice(idx, 1);
+      }
+      persisted.completedByDate[todayKey] = arr;
+      saveStorage();
+      updateProgressAndStreak();
+      renderChecklist();
+
+      // Update current step badge if visible
+      if (EXERCISES[state.currentIndex].id === id) {
+        const statusBadge = document.getElementById('stepStatusBadge');
+        if (done) {
+          statusBadge.textContent = '✓ UKOŃCZONE';
+          statusBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded border border-studio-green/40 bg-studio-greenDim text-studio-green';
+        } else {
+          statusBadge.textContent = 'DO WYKONANIA';
+          statusBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded border border-studio-border text-studio-muted';
+        }
+      }
+    }
+
+    function toggleChecklistItem(e, id) {
+      e.stopPropagation();
+      markCompleted(id, !isExerciseDone(id));
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      let html = '';
+
+      [1, 2, 3].forEach(blockNum => {
+        const meta = BLOCK_META[blockNum];
+        const items = EXERCISES.filter(e => e.block === blockNum);
+
+        html += `
+          <div class="bg-studio-bg/40 px-4 py-2 flex items-center justify-between">
+            <span class="font-mono text-[11px] font-bold tracking-wider text-studio-muted">${meta.title}</span>
+            <span class="font-mono text-[11px] text-studio-muted">${meta.durationLabel}</span>
+          </div>
+        `;
+
+        items.forEach(item => {
+          const idx = EXERCISES.findIndex(e => e.id === item.id);
+          const isActive = idx === state.currentIndex;
+          const isDone = isExerciseDone(item.id);
+
+          html += `
+            <div onclick="loadExercise(${idx}); switchMobileTab('player');"
+              class="px-4 py-3 flex items-center gap-3 cursor-pointer transition-colors ${isActive ? 'bg-studio-panelHover border-l-2 border-l-studio-accent' : 'hover:bg-studio-panelHover/60 border-l-2 border-l-transparent'}">
+              <button onclick="toggleChecklistItem(event, ${item.id})"
+                aria-label="Oznacz jako ukończone"
+                class="w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-studio-green border-studio-green text-studio-bg font-bold' : 'border-studio-border bg-studio-bg hover:border-studio-text/50'}">
+                ${isDone ? '✓' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] ${isActive ? 'text-studio-accent font-bold' : 'text-studio-muted'}">${String(item.id).padStart(2, '0')}</span>
+                  <span class="text-sm font-medium truncate ${isDone ? 'text-studio-muted line-through' : 'text-studio-text'}">${item.title}</span>
+                </div>
+              </div>
+              <span class="font-mono text-xs ${isActive ? 'text-studio-accent font-semibold' : 'text-studio-muted'} shrink-0">
+                ${formatTime(item.duration)}
+              </span>
+            </div>
+          `;
+        });
+      });
+
+      container.innerHTML = html;
+    }
+
+    function calculateStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const doneCount = (persisted.completedByDate[key] || []).length;
+        if (doneCount === EXERCISES.length) {
+          streak++;
+        } else if (i === 0) {
+          // Today not finished yet – don't break streak from yesterday
+        } else {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function updateProgressAndStreak() {
+      const doneIds = persisted.completedByDate[todayKey] || [];
+      const count = doneIds.length;
+      const pct = Math.round((count / EXERCISES.length) * 100);
+
+      // Remaining time
+      const remSec = EXERCISES.reduce((acc, ex) => acc + (doneIds.includes(ex.id) ? 0 : ex.duration), 0);
+
+      document.getElementById('headerProgress').textContent = `${count}/11`;
+      document.getElementById('mobileTabCount').textContent = `${count}/11`;
+      document.getElementById('progressCountText').textContent = `${count} / 11`;
+      document.getElementById('remainingTimeText').textContent = formatTime(remSec);
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      // Streak
+      const streak = calculateStreak();
+      const streakLabel = `${streak} ${streak === 1 ? 'DZIEŃ' : 'DNI'}`;
+      document.getElementById('headerStreak').textContent = streakLabel;
+      document.getElementById('streakDetailText').textContent = `SERIA: ${streakLabel}`;
+
+      // 7-day history strip
+      const strip = document.getElementById('historyStrip');
+      const dayLetters = ['Nd', 'Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb'];
+      let stripHtml = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const c = (persisted.completedByDate[key] || []).length;
+        const isToday = i === 0;
+        const full = c === EXERCISES.length;
+        const partial = c > 0 && c < EXERCISES.length;
+
+        let boxClass = 'bg-studio-bg border-studio-border text-studio-muted';
+        if (full) boxClass = 'bg-studio-greenDim border-studio-green text-studio-green font-bold';
+        else if (partial) boxClass = 'bg-studio-accentDim border-studio-accent/50 text-studio-accent';
+
+        stripHtml += `
+          <div class="flex flex-col items-center justify-center py-1.5 rounded border ${boxClass} ${isToday ? 'ring-1 ring-studio-text/40' : ''}">
+            <span class="font-mono text-[10px]">${dayLetters[d.getDay()]}</span>
+            <span class="font-mono text-[10px] mt-0.5">${full ? '✓' : c > 0 ? c : '·'}</span>
+          </div>
+        `;
+      }
+      strip.innerHTML = stripHtml;
+
+      // Completion Banner
+      const banner = document.getElementById('completionBanner');
+      if (count === EXERCISES.length && !state.bannerDismissed) {
+        banner.classList.remove('hidden');
+      } else if (count < EXERCISES.length) {
+        banner.classList.add('hidden');
+        state.bannerDismissed = false;
+      }
+    }
+
+    function dismissBanner() {
+      state.bannerDismissed = true;
+      document.getElementById('completionBanner').classList.add('hidden');
+    }
+
+    function handleResetDayClick() {
+      const btn = document.getElementById('resetDayBtn');
+      const hint = document.getElementById('resetConfirmHint');
+      if (!state.resetConfirmPending) {
+        state.resetConfirmPending = true;
+        btn.textContent = 'POTWIERDŹ RESET';
+        btn.classList.add('text-studio-accent', 'font-bold');
+        hint.textContent = 'KLIKNIJ PONOWNIE, ABY WYZEROWAĆ DZIŚ';
+        setTimeout(() => {
+          if (state.resetConfirmPending) {
+            state.resetConfirmPending = false;
+            btn.textContent = 'RESETUJ DZIEŃ';
+            btn.classList.remove('text-studio-accent', 'font-bold');
+            hint.textContent = 'ZAPIS AUTOMATYCZNY W PRZEGLĄDARCE';
+          }
+        }, 4000);
+      } else {
+        state.resetConfirmPending = false;
+        persisted.completedByDate[todayKey] = [];
+        state.tempoChecks = { 10: {}, 11: {} };
+        saveStorage();
+        btn.textContent = 'RESETUJ DZIEŃ';
+        btn.classList.remove('text-studio-accent', 'font-bold');
+        hint.textContent = 'ZAPIS AUTOMATYCZNY W PRZEGLĄDARCE';
+        updateProgressAndStreak();
+        loadExercise(0);
+      }
+    }
+
+    // =========================================================================
+    // 9. MOBILE TABS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function switchMobileTab(tab) {
+      if (window.innerWidth >= 1024) return;
+      const pPlayer = document.getElementById('panelPlayer');
+      const pCheck = document.getElementById('panelChecklist');
+      const tPlayer = document.getElementById('tabPlayer');
+      const tCheck = document.getElementById('tabChecklist');
+
+      if (tab === 'player') {
+        pPlayer.classList.remove('hidden');
+        pCheck.classList.add('hidden');
+        tPlayer.classList.add('border-studio-accent', 'text-studio-text');
+        tPlayer.classList.remove('border-transparent', 'text-studio-muted');
+        tCheck.classList.remove('border-studio-accent', 'text-studio-text');
+        tCheck.classList.add('border-transparent', 'text-studio-muted');
+      } else {
+        pPlayer.classList.add('hidden');
+        pCheck.classList.remove('hidden');
+        pCheck.classList.add('flex');
+        tCheck.classList.add('border-studio-accent', 'text-studio-text');
+        tCheck.classList.remove('border-transparent', 'text-studio-muted');
+        tPlayer.classList.remove('border-studio-accent', 'text-studio-text');
+        tPlayer.classList.add('border-transparent', 'text-studio-muted');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleTimer();
+      } else if (e.code === 'ArrowRight') {
+        nextExercise();
+      } else if (e.code === 'ArrowLeft') {
+        prevExercise();
+      } else if (e.key === 'm' || e.key === 'M') {
+        if (EXERCISES[state.currentIndex].block === 3) {
+          toggleMetronome();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProgressAndStreak();
+      loadExercise(0);
+    });
+  </script>
+</body>
+</html>
